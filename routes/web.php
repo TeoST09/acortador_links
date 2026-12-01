@@ -17,7 +17,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/links', [LinksController::class, 'index'])->name('links.index');
     Route::get('/links/create', [LinksController::class, 'create'])->name('links.create');
-    Route::post('/links', [LinksController::class, 'store'])->name('links.store');
+    Route::post('/links', [LinksController::class, 'store'])
+        ->name('links.store')
+        ->middleware('throttle:create-link');
     Route::get('/links/{link}/edit', [LinksController::class, 'edit'])->name('links.edit');
     Route::put('/links/{link}', [LinksController::class, 'update'])->name('links.update');
     Route::get('/links/{link}', [LinksController::class, 'show'])->name('links.show');
@@ -28,7 +30,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::inertia('/admin/links/create', 'links/admin/create')->name('admin.links.create');
         Route::get('/admin/links/{link}/edit', [LinksAdminController::class, 'edit']);
         Route::put('/admin/links/{link}', [LinksAdminController::class, 'update']);
-        Route::post('/admin/links', [LinksAdminController::class, 'store']);
+        Route::post('/admin/links', [LinksAdminController::class, 'store'])
+            ->middleware('throttle:create-link');
         Route::delete('/admin/links/{link}', [LinksAdminController::class, 'destroy']);
         Route::get('/admin/links/{link}', [LinksAdminController::class, 'show']);
     });
