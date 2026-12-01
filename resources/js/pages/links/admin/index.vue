@@ -58,9 +58,14 @@ function deleteLink(id: number) {
                     Administra los enlaces acortados.
                 </p>
             </div>
-            <Button as-child>
-                <Link href="/admin/links/create">Crear enlace</Link>
-            </Button>
+            <div class="flex flex-wrap gap-2">
+                <Button variant="outline" as-child>
+                    <Link href="/users">Usuarios</Link>
+                </Button>
+                <Button as-child>
+                    <Link href="/admin/links/create">Crear enlace</Link>
+                </Button>
+            </div>
         </div>
 
         <div

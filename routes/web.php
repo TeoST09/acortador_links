@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\LinksAdminController;
 use App\Http\Controllers\LinksController;
+use App\Http\Controllers\UsersController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
@@ -34,6 +35,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->middleware('throttle:create-link');
         Route::delete('/admin/links/{link}', [LinksAdminController::class, 'destroy']);
         Route::get('/admin/links/{link}', [LinksAdminController::class, 'show']);
+
+        Route::get('users', [UsersController::class, 'index'])->name('users.index');
+        Route::get('users/create', [UsersController::class, 'create'])->name('users.create');
+        Route::post('users', [UsersController::class, 'store'])->name('users.store');
+        Route::get('users/{user}/edit', [UsersController::class, 'edit'])->name('users.edit');
+        Route::put('users/{user}', [UsersController::class, 'update'])->name('users.update');
+        Route::delete('users/{user}', [UsersController::class, 'destroy'])->name('users.destroy');
+        Route::get('users/{user}', [UsersController::class, 'show'])->name('users.show');
     });
 
 });

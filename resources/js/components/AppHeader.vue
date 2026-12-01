@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { LayoutGrid, Link2, Menu } from '@lucide/vue';
+import { LayoutGrid, Link2, Menu, Users } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
@@ -65,6 +65,11 @@ const mainNavItems = computed<NavItem[]>(() => [
                   title: 'Admin',
                   href: '/admin',
                   icon: Link2,
+              },
+              {
+                  title: 'Users',
+                  href: '/users',
+                  icon: Users,
               },
           ]
         : []),
